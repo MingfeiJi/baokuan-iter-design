@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>TripFlow V3 · 爆款抓取迭代方案</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-mark"></div>
+    <div>
+      <div class="sb-title">TripFlow V3</div>
+      <div class="sb-sub">爆款抓取迭代方案</div>
+    </div>
+  </div>
+
+  <div class="sb-doc-meta">
+    <div class="k">版本</div><div class="v">v3 · Draft</div>
+    <div class="k">日期</div><div class="v">2026.04.22</div>
+    <div class="k">作者</div><div class="v">纪鸣飞 · 产品设计</div>
+    <div class="k">受众</div><div class="v">产品 / 设计内部</div>
+  </div>
+
+  <div>
+    <div class="sb-section-title">引言</div>
+    <nav class="sb-nav">
+      <a href="#principle"><span class="n">00</span><span class="l">纲领 · 双门槛</span></a>
+      <a href="#pivot"><span class="n">01</span><span class="l">认知翻转</span></a>
+      <a href="#groups"><span class="n">02</span><span class="l">三组画像差异</span></a>
+      <a href="#priority"><span class="n">03</span><span class="l">功能优先级总表</span></a>
+    </nav>
+  </div>
+
+  <div>
+    <div class="sb-section-title">模块 · 原型 + 字段</div>
+    <nav class="sb-nav">
+      <a href="#mod-a"><span class="n">A</span><span class="l">爆点预警</span></a>
+      <a href="#mod-b"><span class="n">B</span><span class="l">竞品博主监控</span></a>
+      <a href="#mod-c"><span class="n">C</span><span class="l">评论区分析</span></a>
+      <a href="#mod-d"><span class="n">D</span><span class="l">按组脚本 Skill</span></a>
+      <a href="#mod-e"><span class="n">E</span><span class="l">剪气口 · 原子能力</span></a>
+      <a href="#mod-f"><span class="n">F</span><span class="l">URL 导入分析</span></a>
+    </nav>
+  </div>
+
+  <div>
+    <div class="sb-section-title">收尾</div>
+    <nav class="sb-nav">
+      <a href="#cutkeep"><span class="n">04</span><span class="l">V2 → V3 砍留对照</span></a>
+      <a href="#max"><span class="n">05</span><span class="l">Max 合作原则</span></a>
+      <a href="#metrics"><span class="n">06</span><span class="l">成功指标</span></a>
+      <a href="#closing"><span class="n">07</span><span class="l">回到纲领</span></a>
+    </nav>
+  </div>
+
+  <div class="sb-foot">
+    基于 2026.04 三线访谈整理<br>
+    英铁组 · 意西组 · 批量组
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<main class="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow"><span class="dot"></span>V3 · 爆款抓取模块迭代</div>
+  <h1>把榜单从 <span class="strike">Dashboard</span><br>重新做成 <span class="accent">信息过滤器</span>。</h1>
+  <p class="hero-lede">基于英铁组 / 意西组 / 批量组三线访谈。重排产品优先级、翻转榜单模块的心智定位、为每个保留模块交付交互原型与数据字段定义。</p>
+  <div class="hero-meta">
+    <div class="hm-cell"><div class="k">核心翻转</div><div class="v">Dashboard → 爆点预警</div></div>
+    <div class="hm-cell"><div class="k">P0 模块</div><div class="v">竞品监控 · 评论挖掘</div></div>
+    <div class="hm-cell"><div class="k">砍掉模块</div><div class="v">4 个 · 低密度/低相关</div></div>
+    <div class="hm-cell"><div class="k">交付形态</div><div class="v">决策文档 + 原型 + 字段</div></div>
+  </div>
+</section>
+
+<!-- 00 · PRINCIPLE -->
+<section class="section" id="principle">
+  <div class="section-head">
+    <div class="section-num">00 · 纲领</div>
+    <h2>这次迭代的唯一判据 ——<br>「更精准地筛掉信息」。</h2>
+    <p class="section-lede">同一条原则贯穿每一个模块的存废。偏离它的功能再炫也得砍，符合它的功能再小也要做。</p>
+  </div>
+
+  <div class="quote-block">
+    <div class="qt">"你们所做的工作的本质，就是把互联网上的东西 <strong>更精准地筛选</strong> 到我们手里。"</div>
+    <div class="qa">— <strong>王老师</strong> · 英铁组</div>
+  </div>
+
+  <p class="body">翻译到产品语言：<strong>TripFlow 不是"帮运营做得更多"，是帮他们更精准地筛掉信息。</strong></p>
+
+  <h3 class="sub">双门槛 · 每个模块都要过</h3>
+  <div class="cards-2">
+    <div class="card">
+      <div class="k">判据 01</div>
+      <div class="t" style="font-size:18px;">信息密度</div>
+      <div class="d">一屏内有价值信息的占比。<br><br>
+        <span style="color:var(--green);">✓</span> 高赞评论精华、竞品近 24h 新发<br>
+        <span style="color:var(--red);">✕</span> 平铺榜单 100 条、低热度杂讯</div>
+    </div>
+    <div class="card">
+      <div class="k">判据 02</div>
+      <div class="t" style="font-size:18px;">相关度</div>
+      <div class="d">对当前组当下选题的可用度。<br><br>
+        <span style="color:var(--green);">✓</span> 按组画像过滤、只推值得复刻<br>
+        <span style="color:var(--red);">✕</span> 跨业务线标签、泛化旅游内容</div>
+    </div>
+  </div>
+
+  <div class="callout red"><span class="ic">!</span>任何一项不达标 = 降效。这是今天所有决策的唯一仲裁。</div>
+</section>
+
+<!-- 01 · PIVOT -->
+<section class="section" id="pivot">
+  <div class="section-head">
+    <div class="section-num">01 · 认知翻转</div>
+    <h2>榜单不是 Dashboard，是爆点预警器。</h2>
+    <p class="section-lede">三个业务线反复指向同一件事：低热度信息对他们是负担，不是资产。V2 把榜单首页当 Dashboard 设计，是这次迭代最大的误判。</p>
+  </div>
+
+  <h4 class="sub">V2 现状 · 2026.04</h4>
+  <div class="v2-shot-wrap">
+    <img src="assets/v2-scraper-hub.png" alt="V2 Scraper Hub">
+  </div>
+  <p class="body">首页把榜单当 Dashboard：大量标签墙、多维筛选、100+ 视频瀑布流。运营每天打开、平铺所有信息、主动检索。——<strong>这套设计默认了运营每天会来翻</strong>。</p>
+
+  <h4 class="sub">但运营的真实行为是 ——</h4>
+  <div class="cards-3">
+    <div class="card">
+      <div class="k">英铁组</div>
+      <div class="n">20<span class="u">%</span></div>
+      <div class="t">选题来自榜单</div>
+      <div class="d">其余 80% 来自自己拷打 AI 挖冷知识（例：树叶导致列车延时）</div>
+    </div>
+    <div class="card">
+      <div class="k">意西组</div>
+      <div class="n">≈ 0<span class="u">%</span></div>
+      <div class="t">选题来自榜单</div>
+      <div class="d">已完全放弃旅游内容，只做产品力（退差价、时刻表）</div>
+    </div>
+    <div class="card">
+      <div class="k">所有组</div>
+      <div class="n">低</div>
+      <div class="t">AI 仿写 / 深度分析使用率</div>
+      <div class="d">运营只看视频 + 简介判断可用性，不读长报告</div>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <div class="qt">"这个月里面有<strong>这一条</strong>话题，它非常重要、非常爆，我们都可以去复刻，<strong>这个时候你一定得让我们知道</strong>。"</div>
+    <div class="qa">— <strong>陈力帆</strong> · 意西组</div>
+  </div>
+
+  <h4 class="sub">V3 · 新定位</h4>
+  <table class="tbl tbl-compact">
+    <thead><tr><th style="width:18%">维度</th><th style="width:36%">V2 · Dashboard</th><th style="width:36%">V3 · 爆点预警</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td><strong>心智</strong></td><td>每天打开检索</td><td>平时沉默 · 有事才叫人</td><td class="mono" style="color:var(--tf-brand)">反转</td></tr>
+      <tr><td><strong>首页态</strong></td><td>100+ 条平铺</td><td>1-3 条/日 · 无则显示 "今日无需打扰"</td><td class="mono" style="color:var(--tf-brand)">降噪</td></tr>
+      <tr><td><strong>触达方式</strong></td><td>用户主动</td><td>顶部红色横幅 + 企微推送</td><td class="mono" style="color:var(--tf-brand)">主动</td></tr>
+      <tr><td><strong>AI 洞察</strong></td><td>每日长文</td><td>只在触发时给 3 条证据</td><td class="mono" style="color:var(--red)">砍</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout"><span class="ic">※</span><strong>一句话原则：</strong>如果一条话题没爆到需要被打扰的程度，它就不该出现在运营的屏幕上。</div>
+</section>
+
+<!-- 02 · GROUPS -->
+<section class="section" id="groups">
+  <div class="section-head">
+    <div class="section-num">02 · 三组差异</div>
+    <h2>三个业务线，不能用一套产品思路覆盖。</h2>
+    <p class="section-lede">选题来源、内容成熟度、真实痛点都不一样。同一个榜单界面不可能同时服务三组——必须按组分化。</p>
+  </div>
+
+  <div class="groups-table">
+    <div class="gt-header">
+      <div></div>
+      <div class="gt-group"><span class="gt-tag">英铁组</span><span class="gt-owner">王老师</span></div>
+      <div class="gt-group"><span class="gt-tag">意西组</span><span class="gt-owner">陈力帆</span></div>
+      <div class="gt-group"><span class="gt-tag">批量组</span><span class="gt-owner">—</span></div>
+    </div>
+    <div class="gt-row">
+      <div class="gt-k">选题来源</div>
+      <div class="gt-v">20% 榜单 · <strong>80% 拷打 AI 挖冷知识</strong></div>
+      <div class="gt-v">≈ 0% 榜单 · <strong>放弃旅游内容</strong></div>
+      <div class="gt-v">榜单 + 平台现有能力，<strong>最粗放</strong></div>
+    </div>
+    <div class="gt-row">
+      <div class="gt-k">内容成熟度</div>
+      <div class="gt-v">行业前沿，<strong>网上没参考</strong></div>
+      <div class="gt-v">只做产品力，<strong>无需创意榜</strong></div>
+      <div class="gt-v">跟风为主，<strong>可接受平台工具</strong></div>
+    </div>
+    <div class="gt-row">
+      <div class="gt-k">核心痛点</div>
+      <div class="gt-v">精细搜索 + 官方/工会账号监控</div>
+      <div class="gt-v"><strong>竞品在干什么</strong>（Trenitalia 等）</div>
+      <div class="gt-v">效率 + 量产</div>
+    </div>
+    <div class="gt-row highlight">
+      <div class="gt-k">V3 定位</div>
+      <div class="gt-v"><span class="ptag ptag-search">检索深挖型</span></div>
+      <div class="gt-v"><span class="ptag ptag-compete">竞品监控型</span></div>
+      <div class="gt-v"><span class="ptag ptag-lab">平台一期试验田</span></div>
+    </div>
+  </div>
+
+  <h3 class="sub">但三组唯一完全共识：<span style="color:var(--tf-brand)">竞品博主监控</span></h3>
+  <div class="cards-3">
+    <div class="card">
+      <div class="k">英铁组</div>
+      <div class="t">官方 / 工会账号</div>
+      <div class="d">发什么都要第一时间看</div>
+    </div>
+    <div class="card">
+      <div class="k">意西组</div>
+      <div class="t">Trenitalia · 本地买票博主</div>
+      <div class="d">"我只需要知道我的竞品在干嘛"</div>
+    </div>
+    <div class="card">
+      <div class="k">批量组</div>
+      <div class="t">批量跟风源头号</div>
+      <div class="d">固定列表去重后一周信息很小</div>
+    </div>
+  </div>
+
+  <div class="consensus-meta">
+    <span><span class="consensus-label">实现门槛</span><span class="consensus-val">低</span></span>
+    <span class="consensus-divider"></span>
+    <span><span class="consensus-label">覆盖人群</span><span class="consensus-val">全部</span></span>
+    <span class="consensus-divider"></span>
+    <span><span class="consensus-label">共识度</span><span class="consensus-val">100%</span></span>
+    <span class="consensus-divider"></span>
+    <span><span class="consensus-label">结论</span><span class="consensus-val accent">P0 · 最先做</span></span>
+  </div>
+</section>
+
+<!-- 03 · PRIORITY -->
+<section class="section" id="priority">
+  <div class="section-head">
+    <div class="section-num">03 · 功能优先级总表</div>
+    <h2>做什么，不做什么。</h2>
+    <p class="section-lede">所有模块过一遍"信息密度 × 相关度"双门槛：P0 先做，P1 次做，不过关的砍。</p>
+  </div>
+
+  <div class="prio-grid">
+    <div class="pg-col">
+      <div class="hd"><span class="prio p0">P0</span><span class="ttl">最先做</span></div>
+      <div class="it"><div class="it-n">竞品博主监控</div><div class="it-d">固定列表 · 每日新发去重 · 按组订阅</div><div class="it-why">三组唯一共识</div></div>
+      <div class="it"><div class="it-n">评论区分析（按点赞排序）</div><div class="it-d">被忽视的最大资料库 · 筛选规则极简</div><div class="it-why">投入产出比最高</div></div>
+    </div>
+    <div class="pg-col">
+      <div class="hd"><span class="prio p1">P1</span><span class="ttl">次做 · 小而美</span></div>
+      <div class="it"><div class="it-n">单视频 URL 导入分析</div><div class="it-d">外面刷到的视频也能进入分析流</div><div class="it-why">高频 · 成本低</div></div>
+      <div class="it"><div class="it-n">剪气口（按分贝切停顿）</div><div class="it-d">ElevenLabs 音频处理 · 一人省 10 分钟</div><div class="it-why">具体痛点</div></div>
+      <div class="it"><div class="it-n">按组蒸馏的脚本 Skill</div><div class="it-d">英铁 / 意西 / 批量 三套隔离</div><div class="it-why">破解脚本困局</div></div>
+    </div>
+    <div class="pg-col cut">
+      <div class="hd"><span class="prio cut">砍</span><span class="ttl">砍掉 / 淡化</span></div>
+      <div class="it"><div class="it-n">全局 AI 洞察</div><div class="it-d">保留"节点提醒"即可</div><div class="it-why">密度低 · 使用率低</div></div>
+      <div class="it"><div class="it-n">AI 仿写 · 爆款深度分析</div><div class="it-d">运营只看视频+简介</div><div class="it-why">使用率极低</div></div>
+      <div class="it"><div class="it-n">三级标签粒度</div><div class="it-d">展开后召回结果太少</div><div class="it-why">相关度反降</div></div>
+      <div class="it"><div class="it-n">AI "运营动作建议" 维度</div><div class="it-d">AI 最大功能是检索不是创意</div><div class="it-why">修改成本高</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE A · ALERT -->
+<section class="section" id="mod-a">
+  <div class="section-head">
+    <div class="section-title-row">
+      <span class="module-code">模块 A</span>
+      <span class="prio p0">P0</span>
+    </div>
+    <h2>爆点预警 · 榜单认知翻转的落地形态</h2>
+    <p class="section-lede">平时沉默。当一条话题的热度、增速、相关度三项同时跨阈值 —— 主动弹出，带证据、带建议动作、带一键进入复刻链路。</p>
+  </div>
+
+  <h4 class="sub">交互原型 · 可切换状态</h4>
+  <div class="proto-wrap" data-proto="alert">
+    <div class="proto-tabs">
+      <button class="proto-tab active" data-view="calm">① 无爆点 · 静默态</button>
+      <button class="proto-tab" data-view="alert">② 爆点触发态 <span class="badge">LIVE</span></button>
+    </div>
+    <div class="proto-stage">
+      <!-- State 1: Calm -->
+      <div class="active" data-state="calm">
+        <div class="tf-win">
+          <div class="tf-chrome">
+            <div class="tf-logo"><div class="tf-logo-mark"></div>TripFlow</div>
+            <nav class="tf-nav">
+              <span class="tf-tab active">内容创作</span>
+              <span class="tf-tab">智能剪辑</span>
+              <span class="tf-tab">发布管理</span>
+              <span class="tf-tab muted">数据洞察</span>
+            </nav>
+            <div class="tf-right">
+              <span class="tf-chip prod">PROD</span>
+              <span class="tf-chip">意西组</span>
+              <span class="tf-avatar"></span>
+            </div>
+          </div>
+          <div class="calm-home">
+            <div class="calm-date">周三 · 4 月 22 日</div>
+            <div class="calm-title">今日无需打扰</div>
+            <div class="calm-sub">监控的 24 个话题、38 个竞品账号、当日互动总量均在常规区间。</div>
+            <div class="calm-stats">
+              <div class="cs-box"><div class="cs-n">24</div><div class="cs-l">追踪话题</div></div>
+              <div class="cs-box"><div class="cs-n">38</div><div class="cs-l">竞品账号</div></div>
+              <div class="cs-box"><div class="cs-n">0</div><div class="cs-l">触发预警</div></div>
+              <div class="cs-box"><div class="cs-n">3</div><div class="cs-l">昨日已处理</div></div>
+            </div>
+            <div class="calm-recall">
+              <div class="cr-label">上一次预警 · 2 天前 · 已复刻 2 条</div>
+              <div class="cr-item">
+                <div class="cr-rank">★</div>
+                <div class="cr-desc">「Trenitalia 官方账号大规模延误致歉」相关话题 · 72h 互动量 +340%</div>
+                <div class="cr-status">已处理</div>
+              </div>
+            </div>
+            <div class="calm-tools">
+              <a class="ct"><div class="ct-icon">🔗</div><div class="ct-text"><strong>URL 导入分析</strong><span>把外面刷到的视频拉进来</span></div></a>
+              <a class="ct"><div class="ct-icon">✂</div><div class="ct-text"><strong>剪气口</strong><span>上传音频 · 按分贝自动切</span></div></a>
+              <a class="ct"><div class="ct-icon">📜</div><div class="ct-text"><strong>意西组 脚本 Skill</strong><span>200字 · 钩子库 · 限流规避</span></div></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- State 2: Alert -->
+      <div data-state="alert">
+        <div class="tf-win">
+          <div class="tf-chrome">
+            <div class="tf-logo"><div class="tf-logo-mark"></div>TripFlow</div>
+            <nav class="tf-nav"><span class="tf-tab active">内容创作</span><span class="tf-tab">智能剪辑</span></nav>
+            <div class="tf-right"><span class="tf-chip">意西组</span><span class="tf-avatar"></span></div>
+          </div>
+          <div class="alert-banner">
+            <div class="ab-pulse"></div>
+            <div class="ab-label">爆点预警</div>
+            <div class="ab-title">Trenitalia 官方在 Douyin 发布延误致歉视频</div>
+            <div class="ab-time">触发于 14 分钟前</div>
+            <div class="ab-close">×</div>
+          </div>
+          <div class="alert-body">
+            <div class="ev-video">
+              <div class="ev-meta-top"><span>Douyin · Trenitalia</span><span>竞品官方</span></div>
+              <div class="ev-play">▶</div>
+              <div class="ev-meta-bot"><span>❤ 18.2w</span><span>💬 3,421</span><span>↗ 9,800</span></div>
+            </div>
+            <div class="ev-side">
+              <div class="ev-box">
+                <div class="ev-k">为什么是爆点</div>
+                <div class="reason"><span class="rn">01</span><span>24h 互动量环比 <strong>+340%</strong></span></div>
+                <div class="reason"><span class="rn">02</span><span>相关度 <strong>9.1 / 10</strong>（意西组·产品力）</span></div>
+                <div class="reason"><span class="rn">03</span><span>本组<strong>未复刻</strong> · 竞品已发 6h</span></div>
+              </div>
+              <div class="ev-box">
+                <div class="ev-k">建议动作</div>
+                <div class="ev-actions">
+                  <button class="act primary">进入脚本 Skill 生成 →</button>
+                  <button class="act">看评论区高赞</button>
+                  <button class="act">标记已处理</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="trend-row">
+            <div class="tr-label">互动曲线 · 近 24h</div>
+            <svg viewBox="0 0 600 80" class="tr-chart" preserveAspectRatio="none">
+              <defs><linearGradient id="tgrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E54848" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#E54848" stop-opacity="0"/>
+              </linearGradient></defs>
+              <path d="M0,70 L60,68 L120,65 L180,60 L240,55 L300,48 L360,38 L420,25 L480,15 L540,10 L600,8 L600,80 L0,80 Z" fill="url(#tgrad)"/>
+              <path d="M0,70 L60,68 L120,65 L180,60 L240,55 L300,48 L360,38 L420,25 L480,15 L540,10 L600,8" fill="none" stroke="#E54848" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="sub">触发规则</h4>
+  <table class="tbl tbl-compact">
+    <thead><tr><th style="width:24%">条件</th><th style="width:40%">判据</th><th>阈值（初版）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>热度增速</strong></td><td>24h 互动量环比增长</td><td><code>&gt; 200%</code></td></tr>
+      <tr><td><strong>相关度分</strong></td><td>AI 按当前组画像打分 0-10</td><td><code>&ge; 8.0</code></td></tr>
+      <tr><td><strong>复刻空位</strong></td><td>本组近 7 天未发布相近内容</td><td><code>= true</code></td></tr>
+      <tr><td><strong>时效窗口</strong></td><td>竞品首发距今时长</td><td><code>&lt; 12h</code></td></tr>
+      <tr><td colspan="3" style="background:var(--surface-2); font-size:12px; color:var(--ink-3);">四项全部命中 → 触发预警。期望输出量：<strong>1-3 条 / 日 / 组</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h4 class="sub">数据字段清单</h4>
+  <table class="ftbl">
+    <thead><tr><th>字段</th><th>类型</th><th>来源</th><th>频率</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="fname">alert_id</td><td><span class="ftype pk">uuid</span></td><td class="fsrc">内部生成</td><td>—</td><td>预警主键<span class="fkey">PK</span></td></tr>
+      <tr><td class="fname">topic_id</td><td><span class="ftype">string</span></td><td class="fsrc">抓取器</td><td>—</td><td>话题主键 · 关联评论/竞品</td></tr>
+      <tr><td class="fname">source_video_url</td><td><span class="ftype">url</span></td><td class="fsrc">TikTok/DY/RN API</td><td>1h</td><td>源视频 · 决定预警主体</td></tr>
+      <tr><td class="fname">interaction_24h</td><td><span class="ftype">int</span></td><td class="fsrc">平台 API</td><td>1h</td><td>24h 互动总量（❤+💬+↗）</td></tr>
+      <tr><td class="fname">interaction_ratio</td><td><span class="ftype">float</span></td><td class="fsrc">计算</td><td>1h</td><td>环比增速 · 触发条件 1</td></tr>
+      <tr><td class="fname">relevance_score</td><td><span class="ftype">float(0-10)</span></td><td class="fsrc">AI 打分</td><td>每次</td><td>按当前组画像 · 触发条件 2</td></tr>
+      <tr><td class="fname">group_id</td><td><span class="ftype enum">enum</span></td><td class="fsrc">组织</td><td>—</td><td><code>yingtie</code> · <code>italy_spain</code> · <code>batch</code></td></tr>
+      <tr><td class="fname">duplicate_check</td><td><span class="ftype">bool</span></td><td class="fsrc">本组发布库</td><td>实时</td><td>本组近 7 天是否已发 · 触发条件 3</td></tr>
+      <tr><td class="fname">first_seen_at</td><td><span class="ftype">timestamp</span></td><td class="fsrc">抓取器</td><td>—</td><td>首次抓取时间 · 触发条件 4</td></tr>
+      <tr><td class="fname">triggered_at</td><td><span class="ftype">timestamp</span></td><td class="fsrc">规则引擎</td><td>—</td><td>预警触发时间</td></tr>
+      <tr><td class="fname">status</td><td><span class="ftype enum">enum</span></td><td class="fsrc">用户操作</td><td>—</td><td><code>new</code> · <code>viewed</code> · <code>processed</code> · <code>dismissed</code></td></tr>
+      <tr><td class="fname">evidence_reasons</td><td><span class="ftype">array</span></td><td class="fsrc">规则引擎</td><td>—</td><td>三条证据文案 · 渲染在侧栏</td></tr>
+      <tr><td class="fname">delivery_channels</td><td><span class="ftype">array</span></td><td class="fsrc">配置</td><td>—</td><td><code>web_banner</code> · <code>wecom_push</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- MODULE B · COMPETITOR -->
+<section class="section" id="mod-b">
+  <div class="section-head">
+    <div class="section-title-row">
+      <span class="module-code">模块 B</span>
+      <span class="prio p0">P0</span>
+    </div>
+    <h2>竞品博主监控 · 三组唯一完全共识的功能</h2>
+    <p class="section-lede">按组维护固定列表（英铁组：官方/工会；意西组：Trenitalia/本地买票号；批量组：跟风源头）。每日抓取、去重、按组相关度排序。</p>
+  </div>
+
+  <div class="quote-block">
+    <div class="qt">"我只需要知道 <strong>我的竞品在干嘛</strong> 就行。"</div>
+    <div class="qa">— <strong>陈力帆</strong> · 意西组</div>
+  </div>
+
+  <h4 class="sub">交互原型</h4>
+  <div class="proto-wrap">
+    <div class="proto-tabs"><button class="proto-tab active">订阅列表 · 今日新发</button></div>
+    <div class="proto-stage">
+      <div class="active">
+        <div class="tf-win">
+          <div class="tf-chrome">
+            <div class="tf-logo"><div class="tf-logo-mark"></div>TripFlow</div>
+            <nav class="tf-nav"><span class="tf-tab">爆点预警</span><span class="tf-tab active">竞品监控</span><span class="tf-tab">评论挖掘</span></nav>
+            <div class="tf-right"><span class="tf-chip">意西组</span><span class="tf-avatar"></span></div>
+          </div>
+          <div class="comp-body">
+            <div class="comp-left">
+              <div class="comp-side-title">订阅列表 · 38</div>
+              <div class="comp-filter">
+                <span class="cf-pill active">全部</span>
+                <span class="cf-pill">官方 · 6</span>
+                <span class="cf-pill">竞品 · 21</span>
+                <span class="cf-pill">KOL · 11</span>
+              </div>
+              <div class="acc-row"><div class="acc-dot"></div><div class="acc-info"><div class="acc-n">Trenitalia</div><div class="acc-t">官方 · Douyin</div></div><div class="acc-badge new">今日 2</div></div>
+              <div class="acc-row"><div class="acc-dot"></div><div class="acc-info"><div class="acc-n">Italo Treno</div><div class="acc-t">官方 · TikTok</div></div><div class="acc-badge new">今日 1</div></div>
+              <div class="acc-row"><div class="acc-dot idle"></div><div class="acc-info"><div class="acc-n">Renfe España</div><div class="acc-t">官方 · TikTok</div></div><div class="acc-badge">—</div></div>
+              <div class="acc-row"><div class="acc-dot idle"></div><div class="acc-info"><div class="acc-n">BuyTicketMilano</div><div class="acc-t">KOL · Instagram</div></div><div class="acc-badge">—</div></div>
+              <div class="acc-row"><div class="acc-dot"></div><div class="acc-info"><div class="acc-n">TrenoBarato</div><div class="acc-t">竞品 · TikTok</div></div><div class="acc-badge hot">爆 +340%</div></div>
+              <div class="acc-row"><div class="acc-dot idle"></div><div class="acc-info"><div class="acc-n">+ 33 其他账号</div><div class="acc-t">本周无更新</div></div><div class="acc-badge">—</div></div>
+            </div>
+            <div class="comp-right">
+              <div class="comp-head">
+                <div class="comp-head-title">今日新发 · <strong>4 条</strong></div>
+                <div class="comp-head-sub">按组相关度排序 · 已去重</div>
+              </div>
+              <div class="comp-post hot">
+                <div class="cp-rank">1</div>
+                <div class="cp-avatar trenitalia">T</div>
+                <div>
+                  <div class="cp-meta"><strong>Trenitalia</strong> · 官方 · 14 分钟前 · Douyin</div>
+                  <div class="cp-title">延误致歉视频 · 提及退差价政策</div>
+                  <div class="cp-stats"><span>❤ 18.2w</span><span>💬 3,421</span><span class="hot">↗ 环比 +340%</span><span class="match">相关度 9.1</span></div>
+                </div>
+                <button class="cp-cta">复刻 →</button>
+              </div>
+              <div class="comp-post">
+                <div class="cp-rank">2</div>
+                <div class="cp-avatar italo">I</div>
+                <div>
+                  <div class="cp-meta"><strong>Italo Treno</strong> · 官方 · 3h 前 · TikTok</div>
+                  <div class="cp-title">新线路开通预告 · 米兰-那不勒斯加车</div>
+                  <div class="cp-stats"><span>❤ 5.6k</span><span>💬 121</span><span>正常范围</span></div>
+                </div>
+                <button class="cp-cta ghost">查看</button>
+              </div>
+              <div class="comp-post">
+                <div class="cp-rank">3</div>
+                <div class="cp-avatar tb">T</div>
+                <div>
+                  <div class="cp-meta"><strong>TrenoBarato</strong> · 竞品 · 5h 前 · TikTok</div>
+                  <div class="cp-title">49 欧票价退差价教程 · 亲测有效</div>
+                  <div class="cp-stats"><span>❤ 8.2w</span><span>💬 512</span><span class="match">相关度 8.8</span></div>
+                </div>
+                <button class="cp-cta ghost">查看</button>
+              </div>
+              <div class="comp-post">
+                <div class="cp-rank">4</div>
+                <div class="cp-avatar tm">T</div>
+                <div>
+                  <div class="cp-meta"><strong>Trenitalia</strong> · 官方 · 8h 前 · Douyin</div>
+                  <div class="cp-title">夏季时刻表微调通告</div>
+                  <div class="cp-stats"><span>❤ 2.1k</span><span>💬 47</span><span class="low">低相关 · 可忽略</span></div>
+                </div>
+                <button class="cp-cta ghost">查看</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="sub">数据字段清单</h4>
+  <table class="ftbl">
+    <thead><tr><th>字段</th><th>类型</th><th>来源</th><th>频率</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="fname">account_id</td><td><span class="ftype pk">string</span></td><td class="fsrc">订阅列表</td><td>—</td><td>账号主键<span class="fkey">PK</span></td></tr>
+      <tr><td class="fname">handle</td><td><span class="ftype">string</span></td><td class="fsrc">订阅列表</td><td>—</td><td>账号昵称 · 展示用</td></tr>
+      <tr><td class="fname">account_type</td><td><span class="ftype enum">enum</span></td><td class="fsrc">人工标注</td><td>—</td><td><code>official</code> · <code>competitor</code> · <code>kol</code> · <code>union</code></td></tr>
+      <tr><td class="fname">platform</td><td><span class="ftype enum">enum</span></td><td class="fsrc">订阅列表</td><td>—</td><td><code>tiktok</code> · <code>douyin</code> · <code>redbook</code> · <code>instagram</code></td></tr>
+      <tr><td class="fname">group_subscribed</td><td><span class="ftype">array</span></td><td class="fsrc">运营</td><td>—</td><td>哪些组订阅了此账号</td></tr>
+      <tr><td class="fname">post_id</td><td><span class="ftype pk">string</span></td><td class="fsrc">平台 API</td><td>6h</td><td>单条内容主键<span class="fkey">PK</span></td></tr>
+      <tr><td class="fname">posted_at</td><td><span class="ftype">timestamp</span></td><td class="fsrc">平台 API</td><td>—</td><td>发布时间 · 排"今日新发"</td></tr>
+      <tr><td class="fname">dedup_hash</td><td><span class="ftype">hash</span></td><td class="fsrc">计算</td><td>—</td><td>字幕+标题 hash · 跨账号去重</td></tr>
+      <tr><td class="fname">interaction_snapshot</td><td><span class="ftype">object</span></td><td class="fsrc">平台 API</td><td>1h</td><td><code>{like, comment, share, save}</code></td></tr>
+      <tr><td class="fname">relevance_per_group</td><td><span class="ftype">map</span></td><td class="fsrc">AI 打分</td><td>发布时</td><td><code>{yingtie: 2.1, italy_spain: 9.1, batch: 5.0}</code></td></tr>
+      <tr><td class="fname">is_hot</td><td><span class="ftype">bool</span></td><td class="fsrc">规则</td><td>1h</td><td>是否进入"爆"标记 · 驱动红色徽标</td></tr>
+      <tr><td class="fname">status_since</td><td><span class="ftype enum">enum</span></td><td class="fsrc">抓取器</td><td>—</td><td><code>new</code> · <code>stale</code>（7+ 天无更新）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout"><span class="ic">※</span>订阅列表由运营主动维护，产品不自动扩散。王老师强调：<strong>"我不需要一个推荐算法"</strong>，只需要固定列表能按时跑。</div>
+</section>
+
+<!-- MODULE C · COMMENTS -->
+<section class="section" id="mod-c">
+  <div class="section-head">
+    <div class="section-title-row">
+      <span class="module-code">模块 C</span>
+      <span class="prio p0">P0</span>
+    </div>
+    <h2>评论区分析 · 被忽视的最大资料库</h2>
+  </div>
+
+  <div class="quote-block">
+    <div class="qt">"评论区就是各个爆款视频被忽视的 <strong>最大资料库</strong>。"</div>
+    <div class="qa">— <strong>王老师</strong> · 英铁组</div>
+  </div>
+
+  <p class="body">规则极简：<strong>按点赞数排序、Top 30 直接可读</strong>。不做情感分析、不做 AI 总结。运营自己看最有判断力。</p>
+
+  <h4 class="sub">交互原型</h4>
+  <div class="proto-wrap">
+    <div class="proto-tabs"><button class="proto-tab active">按点赞排序 · Top 30</button></div>
+    <div class="proto-stage">
+      <div class="active">
+        <div class="tf-win">
+          <div class="tf-chrome">
+            <div class="tf-logo"><div class="tf-logo-mark"></div>TripFlow</div>
+            <nav class="tf-nav"><span class="tf-tab">← 返回预警</span><span class="tf-tab active">评论挖掘</span></nav>
+            <div class="tf-right"><span class="tf-avatar"></span></div>
+          </div>
+          <div class="comm-body">
+            <div class="comm-video">
+              <div class="comm-video-thumb"><div class="ev-play small">▶</div></div>
+              <div>
+                <div class="cvi-title">Trenitalia · 延误致歉视频</div>
+                <div class="cvi-meta">Douyin · ❤ 18.2w · 💬 3,421</div>
+                <div class="cvi-actions">
+                  <button class="chip blue">一键复制高赞钩子</button>
+                  <button class="chip ghost">进入脚本 Skill</button>
+                </div>
+              </div>
+            </div>
+            <div class="comm-sort">
+              <span class="cs-label">排序</span>
+              <span class="cs-tab active">高赞优先</span>
+              <span class="cs-tab">时间最新</span>
+              <span class="cs-tab muted">AI 归类</span>
+              <span class="cs-counter">Top 30 · 共 3,421 条</span>
+            </div>
+            <div class="comm-list">
+              <div class="cm-row top"><div class="cm-rank">1</div><div class="cm-avatar a1">M</div><div><div class="cm-author">Marco_1987</div><div class="cm-text">49 欧的票，别人 38 欧能买到，退差价 11 欧 —— 我昨天刚退的亲测</div></div><div class="cm-likes">❤ 12,483</div><button class="cm-clip">钩子</button></div>
+              <div class="cm-row top"><div class="cm-rank">2</div><div class="cm-avatar a2">G</div><div><div class="cm-author">Giulia_Roma</div><div class="cm-text">APP 上根本找不到退差价入口，得打客服电话，有人知道邮箱吗</div></div><div class="cm-likes">❤ 8,921</div><button class="cm-clip">钩子</button></div>
+              <div class="cm-row top"><div class="cm-rank">3</div><div class="cm-avatar a3">L</div><div><div class="cm-author">Luca.Milano</div><div class="cm-text">Italo 才是真便宜，上周三米兰到罗马只要 22 欧</div></div><div class="cm-likes">❤ 6,102</div><button class="cm-clip">钩子</button></div>
+              <div class="cm-row"><div class="cm-rank">4</div><div class="cm-avatar a4">S</div><div><div class="cm-author">Sara.Napoli</div><div class="cm-text">儿童票的规则太复杂了，12 岁算儿童还是成人？</div></div><div class="cm-likes">❤ 4,501</div><button class="cm-clip">钩子</button></div>
+              <div class="cm-row"><div class="cm-rank">5</div><div class="cm-avatar a5">A</div><div><div class="cm-author">Alberto_TO</div><div class="cm-text">延误超过 60 分钟才能退？那 59 分钟怎么办</div></div><div class="cm-likes">❤ 3,218</div><button class="cm-clip">钩子</button></div>
+              <div class="cm-row subtle"><div class="cm-rank">6+</div><div></div><div class="cm-text">还有 3,416 条 · 点赞均 &lt; 1,000 · 点击展开</div><div></div><div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="sub">数据字段清单</h4>
+  <table class="ftbl">
+    <thead><tr><th>字段</th><th>类型</th><th>来源</th><th>频率</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="fname">comment_id</td><td><span class="ftype pk">string</span></td><td class="fsrc">平台 API</td><td>—</td><td>评论主键<span class="fkey">PK</span></td></tr>
+      <tr><td class="fname">video_id</td><td><span class="ftype">string</span></td><td class="fsrc">平台 API</td><td>—</td><td>所属视频 · 关联榜单/URL 导入</td></tr>
+      <tr><td class="fname">author_handle</td><td><span class="ftype">string</span></td><td class="fsrc">平台 API</td><td>—</td><td>评论者昵称</td></tr>
+      <tr><td class="fname">text</td><td><span class="ftype">text</span></td><td class="fsrc">平台 API</td><td>—</td><td>评论原文</td></tr>
+      <tr><td class="fname">like_count</td><td><span class="ftype">int</span></td><td class="fsrc">平台 API</td><td>进入时</td><td>点赞数 · <strong>唯一排序依据</strong></td></tr>
+      <tr><td class="fname">posted_at</td><td><span class="ftype">timestamp</span></td><td class="fsrc">平台 API</td><td>—</td><td>评论时间 · 次序排序时使用</td></tr>
+      <tr><td class="fname">language</td><td><span class="ftype enum">enum</span></td><td class="fsrc">自动识别</td><td>—</td><td><code>zh</code> · <code>it</code> · <code>es</code> · <code>en</code></td></tr>
+      <tr><td class="fname">is_clipped_as_hook</td><td><span class="ftype">bool</span></td><td class="fsrc">用户操作</td><td>—</td><td>是否被复制到脚本钩子</td></tr>
+      <tr><td class="fname">translated_text</td><td><span class="ftype">text</span></td><td class="fsrc">翻译</td><td>按需</td><td>非中文评论的中文翻译 · 仅缓存</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn"><span class="ic">!</span><strong>主动不做：</strong>不做情感分析、不做 AI 归类、不做自动摘要。王老师明确说"AI 最大功能是检索不是创意"—— 把判断权还给运营。</div>
+</section>
+
+<!-- MODULE D · SKILL -->
+<section class="section" id="mod-d">
+  <div class="section-head">
+    <div class="section-title-row">
+      <span class="module-code">模块 D</span>
+      <span class="prio p1">P1</span>
+    </div>
+    <h2>按组蒸馏的脚本 Skill · 破解脚本生成困局</h2>
+    <p class="section-lede">蒸馏各组运营的 GPT 历史聊天 + 钩子库 → 封装成单组 skill。按组隔离，避免记忆污染和语言跨线。</p>
+  </div>
+
+  <h4 class="sub">三套 Skill 隔离设计</h4>
+  <div class="cards-3">
+    <div class="card">
+      <div class="k">英铁组 Skill</div>
+      <div class="t">中文 · 行业冷知识</div>
+      <div class="d">钩子：官方数据 + 工会动向<br>产出：200 中文字 · 多段</div>
+    </div>
+    <div class="card" style="border-color: var(--tf-brand); background: var(--tf-brand-soft);">
+      <div class="k" style="color:var(--tf-brand-ink);">意西组 Skill</div>
+      <div class="t">意 / 西语原生</div>
+      <div class="d">硬约束 <strong>600-700 字符</strong>（≈ 200 中文字）<br>限流规避：不提权益/价格开头 · 具体数字举例</div>
+    </div>
+    <div class="card">
+      <div class="k">批量组 Skill</div>
+      <div class="t">跟风 · 支持批量改写</div>
+      <div class="d">钩子库：标题模板 × 50<br>产出：短 · 快 · 量</div>
+    </div>
+  </div>
+
+  <h4 class="sub">交互原型 · 意西组 Skill 生成态</h4>
+  <div class="proto-wrap">
+    <div class="proto-tabs"><button class="proto-tab active">意西组 Skill · 意大利语生成</button></div>
+    <div class="proto-stage">
+      <div class="active">
+        <div class="tf-win">
+          <div class="tf-chrome">
+            <div class="tf-logo"><div class="tf-logo-mark"></div>TripFlow</div>
+            <nav class="tf-nav"><span class="tf-tab">← 评论挖掘</span><span class="tf-tab active">意西组 Skill</span></nav>
+            <div class="tf-right"><span class="tf-chip">IT-ES</span><span class="tf-avatar"></span></div>
+          </div>
+          <div class="skill-body">
+            <div class="skill-left">
+              <div class="sk-block">
+                <div class="sk-k">钩子 · 来自评论区</div>
+                <div class="sk-hook"><span class="sk-hook-idx">01</span>49€ 的票，别人 38€，退差价 11€<span class="sk-hook-src">❤ 12.4k</span></div>
+                <div class="sk-hook subtle"><span class="sk-hook-idx">02</span>APP 找不到退差价入口 · 得打客服<span class="sk-hook-src">❤ 8.9k</span></div>
+                <button class="sk-add">+ 再添加一个钩子</button>
+              </div>
+              <div class="sk-block">
+                <div class="sk-k">硬约束 · 已强制写入</div>
+                <div class="sk-guard-row"><span class="sg-dot green"></span>长度 600-700 字符</div>
+                <div class="sk-guard-row"><span class="sg-dot green"></span>不在开头讲权益 / 价格</div>
+                <div class="sk-guard-row"><span class="sg-dot green"></span>用具体数字举例</div>
+                <div class="sk-guard-row"><span class="sg-dot green"></span>意 / 西语原生输出</div>
+              </div>
+              <div class="sk-block">
+                <div class="sk-k">语言</div>
+                <div class="sk-lang-tabs"><span class="slt active">Italiano</span><span class="slt">Español</span></div>
+              </div>
+              <button class="sk-gen">重新生成</button>
+            </div>
+            <div class="skill-right">
+              <div class="sk-output-head">
+                <div class="sk-out-title">脚本输出 · v2</div>
+                <div class="sk-counter"><span class="sc-n">647</span><span class="sc-u">/ 700</span><span class="sc-tag">✓ 合规</span></div>
+              </div>
+              <div class="sk-output">
+                <p><strong>[0-3s · 钩子]</strong></p>
+                <p>Hai pagato il biglietto 49 euro? Un altro passeggero l'ha preso a 38. Puoi chiedere indietro 11 euro di differenza.</p>
+                <p><strong>[3-10s · 展开]</strong></p>
+                <p>Trenitalia lo dice nel video ufficiale di oggi. Ma sull'app non c'è il bottone. Devi chiamare il servizio clienti o scrivere una mail al numero verde.</p>
+                <p><strong>[10-20s · 实操]</strong></p>
+                <p>Il modulo richiede: codice PNR, data del viaggio, prezzo pagato, prezzo di riferimento. Tempo di risposta: 7-14 giorni lavorativi.</p>
+                <p><strong>[20-30s · CTA]</strong></p>
+                <p>Salva questo video. Controlla il tuo prossimo biglietto. Non lasciar perdere gli 11 euro.</p>
+              </div>
+              <div class="sk-checks">
+                <div class="sk-check ok">✓ 开头未提权益 / 价格</div>
+                <div class="sk-check ok">✓ 用具体数字 49 / 38 / 11</div>
+                <div class="sk-check ok">✓ 字符数 647 合格</div>
+                <div class="sk-check warn">⚠ 建议加一个 CTA 手势</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="sub">数据字段清单</h4>
+  <table class="ftbl">
+    <thead><tr><th>字段</th><th>类型</th><th>来源</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="fname">skill_id</td><td><span class="ftype enum">enum</span></td><td class="fsrc">系统</td><td><code>yt_cn</code> · <code>is_it</code> · <code>is_es</code> · <code>batch_cn</code></td></tr>
+      <tr><td class="fname">system_prompt</td><td><span class="ftype">text</span></td><td class="fsrc">蒸馏</td><td>蒸馏自该组运营历史 GPT 对话</td></tr>
+      <tr><td class="fname">hook_library</td><td><span class="ftype">array</span></td><td class="fsrc">人工 + 评论挖掘</td><td>钩子库 · 按组隔离</td></tr>
+      <tr><td class="fname">hard_rules</td><td><span class="ftype">array</span></td><td class="fsrc">产品定义</td><td>长度约束、限流规避、禁用词</td></tr>
+      <tr><td class="fname">input_hooks</td><td><span class="ftype">array</span></td><td class="fsrc">用户传入</td><td>本次生成使用的 1-N 条评论钩子</td></tr>
+      <tr><td class="fname">output_lang</td><td><span class="ftype enum">enum</span></td><td class="fsrc">用户选择</td><td><code>zh</code> · <code>it</code> · <code>es</code></td></tr>
+      <tr><td class="fname">char_count</td><td><span class="ftype">int</span></td><td class="fsrc">计算</td><td>实时计数 · 超限红色告警</td></tr>
+      <tr><td class="fname">compliance_checks</td><td><span class="ftype">array</span></td><td class="fsrc">规则引擎</td><td>合规项列表 · 渲染下方 checklist</td></tr>
+      <tr><td class="fname">generation_id</td><td><span class="ftype pk">uuid</span></td><td class="fsrc">系统</td><td>每次生成的唯一标识 · 用于回溯<span class="fkey">PK</span></td></tr>
+      <tr><td class="fname">adopted</td><td><span class="ftype">bool</span></td><td class="fsrc">用户操作</td><td>是否被采用 · 验证指标用</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout red"><span class="ic">!</span><strong>隔离硬约束：</strong>三组 prompt / 钩子库 / 记忆 / 输出语言互不泄漏。技术上三个独立 Skill 实例，不共享上下文。</div>
+</section>
+
+<!-- MODULE E · CLIP -->
+<section class="section" id="mod-e">
+  <div class="section-head">
+    <div class="section-title-row">
+      <span class="module-code">模块 E</span>
+      <span class="prio p1">P1</span>
+    </div>
+    <h2>剪气口 · 小而美的原子能力</h2>
+  </div>
+
+  <div class="quote-block">
+    <div class="qt">"能不能帮我们剪气口？一个人要花 <strong>10 分钟</strong> 去剪气口。"</div>
+    <div class="qa">— <strong>陈力帆</strong> · 意西组</div>
+  </div>
+
+  <p class="body">不做大平台、不复刻剪映。只做<strong>单点原子能力</strong>：上传 ElevenLabs 音频 → AI 按分贝判断停顿 → 自动切除。</p>
+
+  <h4 class="sub">交互原型</h4>
+  <div class="proto-wrap">
+    <div class="proto-tabs"><button class="proto-tab active">音频上传 · 自动识别气口</button></div>
+    <div class="proto-stage">
+      <div class="active">
+        <div class="tf-win">
+          <div class="tf-chrome">
+            <div class="tf-logo"><div class="tf-logo-mark"></div>TripFlow</div>
+            <nav class="tf-nav"><span class="tf-tab active">剪气口</span></nav>
+            <div class="tf-right"><span class="tf-avatar"></span></div>
+          </div>
+          <div class="clip-body">
+            <div class="clip-upload">
+              <div class="cu-file">
+                <div class="cu-icon">🎵</div>
+                <div class="cu-info">
+                  <div class="cu-n">elevenlabs_script_v3.mp3</div>
+                  <div class="cu-m">01:42 · 意大利语 · ElevenLabs 合成</div>
+                </div>
+                <div class="cu-done">✓ 已上传</div>
+              </div>
+            </div>
+            <div class="clip-wave">
+              <div class="cw-label">识别结果 · 找到 <strong>14 段气口</strong> · 总计 <strong>8.4 秒</strong></div>
+              <div class="cw-bars" id="waveform"></div>
+              <div class="cw-legend">
+                <div class="cwl"><span class="cwl-dot blue"></span>语音段（保留）</div>
+                <div class="cwl"><span class="cwl-dot red"></span>气口（切除）· 按分贝自动识别</div>
+                <div class="cwl right">阈值 <strong>-42 dB</strong> · 可调</div>
+              </div>
+            </div>
+            <div class="clip-actions">
+              <div class="ca-stat"><div class="cas-n">-8.4s</div><div class="cas-l">节省时长</div></div>
+              <div class="ca-stat"><div class="cas-n">14</div><div class="cas-l">切口数</div></div>
+              <div class="ca-stat"><div class="cas-n">~10 min</div><div class="cas-l">节省人工</div></div>
+              <button class="ca-btn">导出 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="sub">数据字段清单</h4>
+  <table class="ftbl">
+    <thead><tr><th>字段</th><th>类型</th><th>来源</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="fname">clip_job_id</td><td><span class="ftype pk">uuid</span></td><td class="fsrc">系统</td><td>任务主键<span class="fkey">PK</span></td></tr>
+      <tr><td class="fname">input_audio_url</td><td><span class="ftype">url</span></td><td class="fsrc">用户上传</td><td>原始音频存储路径</td></tr>
+      <tr><td class="fname">db_threshold</td><td><span class="ftype">float</span></td><td class="fsrc">用户 / 默认</td><td>分贝阈值 · 默认 <code>-42 dB</code></td></tr>
+      <tr><td class="fname">min_gap_duration</td><td><span class="ftype">float</span></td><td class="fsrc">用户 / 默认</td><td>最小气口时长 · 默认 <code>0.25s</code></td></tr>
+      <tr><td class="fname">detected_gaps</td><td><span class="ftype">array</span></td><td class="fsrc">算法</td><td><code>[{start, end, db}]</code> · 识别结果</td></tr>
+      <tr><td class="fname">duration_saved</td><td><span class="ftype">float</span></td><td class="fsrc">计算</td><td>总节省时长 · 渲染上方统计</td></tr>
+      <tr><td class="fname">output_audio_url</td><td><span class="ftype">url</span></td><td class="fsrc">系统</td><td>处理后音频 · 导出下游</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- MODULE F · URL IMPORT -->
+<section class="section" id="mod-f">
+  <div class="section-head">
+    <div class="section-title-row">
+      <span class="module-code">模块 F</span>
+      <span class="prio p1">P1</span>
+    </div>
+    <h2>单视频 URL 导入分析 · 高频小痛点</h2>
+    <p class="section-lede">"在外面刷到的视频也想进入分析流程" — 粘贴任意 TikTok / Douyin / Reels 链接，自动抓视频 + 评论 + 元信息，进入与榜单视频同样的分析流。</p>
+  </div>
+
+  <h4 class="sub">流程图</h4>
+  <div class="url-demo">
+    <div class="url-step">
+      <div class="us-n">01</div>
+      <div class="us-t">粘贴链接</div>
+      <div class="us-box url">
+        <span class="us-url-icon">🔗</span>
+        <span class="us-url-text">https://tiktok.com/@trenobarato/video/7...</span>
+        <span class="us-url-btn">抓取</span>
+      </div>
+    </div>
+    <div class="url-arrow">→</div>
+    <div class="url-step">
+      <div class="us-n">02</div>
+      <div class="us-t">自动解析</div>
+      <div class="us-box" style="flex-direction:column; align-items:stretch;">
+        <div class="ur-row"><span class="ur-k">视频</span><span class="ur-v">✓ 已下载</span></div>
+        <div class="ur-row"><span class="ur-k">字幕</span><span class="ur-v">✓ 识别（IT）</span></div>
+        <div class="ur-row"><span class="ur-k">评论 Top 30</span><span class="ur-v">✓ 已排序</span></div>
+        <div class="ur-row"><span class="ur-k">相关度打分</span><span class="ur-v">✓ 8.8 / 10</span></div>
+      </div>
+    </div>
+    <div class="url-arrow">→</div>
+    <div class="url-step">
+      <div class="us-n">03</div>
+      <div class="us-t">进入同一分析流</div>
+      <div class="us-box final">
+        <button class="ufb">评论挖掘</button>
+        <button class="ufb">脚本 Skill</button>
+        <button class="ufb">加入竞品订阅</button>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="sub">数据字段清单</h4>
+  <table class="ftbl">
+    <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="fname">import_id</td><td><span class="ftype pk">uuid</span></td><td>导入任务主键<span class="fkey">PK</span></td></tr>
+      <tr><td class="fname">source_url</td><td><span class="ftype">url</span></td><td>原始 URL · 支持 TikTok/DY/RN/Reels</td></tr>
+      <tr><td class="fname">platform_detected</td><td><span class="ftype enum">enum</span></td><td>自动识别平台</td></tr>
+      <tr><td class="fname">parsed_video_id</td><td><span class="ftype">string</span></td><td>解析后的 video_id · 进入统一数据模型</td></tr>
+      <tr><td class="fname">parsed_fields</td><td><span class="ftype">object</span></td><td><code>{subtitle, lang, top_comments, author, interactions}</code></td></tr>
+      <tr><td class="fname">import_status</td><td><span class="ftype enum">enum</span></td><td><code>pending</code> · <code>parsed</code> · <code>failed</code></td></tr>
+      <tr><td class="fname">imported_by</td><td><span class="ftype">string</span></td><td>导入人 · 计入"导入量"指标</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 04 · CUT/KEEP -->
+<section class="section" id="cutkeep">
+  <div class="section-head">
+    <div class="section-num">04 · 砍留对照</div>
+    <h2>V2 → V3 · 模块级改造清单</h2>
+    <p class="section-lede">V3 的战斗力不在新模块，在于敢砍。每砍掉一个低密度功能，整体筛选效率才真的上升。</p>
+  </div>
+
+  <div class="cmp-table">
+    <div class="cmp-head">
+      <div>模块</div><div>V2 现状</div><div>V3 动作</div><div>依据</div>
+    </div>
+    <div class="cmp-row"><div class="cmp-m">榜单首页</div><div class="cmp-v2">Dashboard · 平铺 100+ · 每日 AI 洞察</div><div class="cmp-v3 change">→ 改造为爆点预警 · 平时沉默</div><div class="cmp-why">认知翻转 · 三组共识</div></div>
+    <div class="cmp-row"><div class="cmp-m">竞品博主监控</div><div class="cmp-v2 muted">无</div><div class="cmp-v3 new">＋新增 · P0</div><div class="cmp-why">三组唯一共识</div></div>
+    <div class="cmp-row"><div class="cmp-m">评论区分析</div><div class="cmp-v2 muted">仅显示前几条</div><div class="cmp-v3 new">＋升级 · 按点赞 Top 30 · 一键钩子</div><div class="cmp-why">王老师"最大资料库"</div></div>
+    <div class="cmp-row"><div class="cmp-m">全局 AI 洞察</div><div class="cmp-v2">首页横幅 · 每日生成长文</div><div class="cmp-v3 cut">✕ 砍 · 仅保留节点提醒</div><div class="cmp-why">信息过载 · 使用率低</div></div>
+    <div class="cmp-row"><div class="cmp-m">AI 仿写 / 爆款深度分析</div><div class="cmp-v2">独立模块 · 完整报告</div><div class="cmp-v3 cut">✕ 砍</div><div class="cmp-why">运营只看视频+简介</div></div>
+    <div class="cmp-row"><div class="cmp-m">三级标签粒度</div><div class="cmp-v2">一 / 二 / 三级展开</div><div class="cmp-v3 cut">✕ 停在二级</div><div class="cmp-why">三级召回太少</div></div>
+    <div class="cmp-row"><div class="cmp-m">AI 运营动作建议维度</div><div class="cmp-v2">话题描述 + 相关性 + 建议</div><div class="cmp-v3 cut">✕ 砍建议维度 · 留前两项</div><div class="cmp-why">"AI 最大功能是检索"</div></div>
+    <div class="cmp-row"><div class="cmp-m">脚本生成器</div><div class="cmp-v2">通用 prompt · 单一模型</div><div class="cmp-v3 change">→ 拆三套按组 Skill</div><div class="cmp-why">陈力帆质疑 · 需蒸馏</div></div>
+    <div class="cmp-row"><div class="cmp-m">剪气口 · 音频花字</div><div class="cmp-v2 muted">无</div><div class="cmp-v3 new">＋原子能力接入</div><div class="cmp-why">陈力帆具体痛点</div></div>
+    <div class="cmp-row"><div class="cmp-m">URL 导入分析</div><div class="cmp-v2 muted">无</div><div class="cmp-v3 new">＋新增</div><div class="cmp-why">王老师反馈</div></div>
+  </div>
+</section>
+
+<!-- 05 · MAX -->
+<section class="section" id="max">
+  <div class="section-head">
+    <div class="section-num">05 · Max 合作原则</div>
+    <h2>与 Max 平台合作 · 三条边界</h2>
+    <p class="section-lede">不提前划清边界会越搞越重。三组对 Max 接受度差异极大，必须按组授权。</p>
+  </div>
+
+  <div class="cards-3">
+    <div class="card">
+      <div class="k">原则 01</div>
+      <div class="t">按组差异化授权</div>
+      <div class="d"><strong>批量组可以用</strong>（现有能力够）<br><strong>自营组用不了</strong>（精细度差距太大）</div>
+    </div>
+    <div class="card">
+      <div class="k">原则 02</div>
+      <div class="t">不复刻剪映</div>
+      <div class="d">不做完整剪辑器。<br>做 <strong>链路串联</strong> · Max 只是可替换的节点。</div>
+    </div>
+    <div class="card">
+      <div class="k">原则 03</div>
+      <div class="t">原子能力接入</div>
+      <div class="d">自营组只接入<strong>单点能力</strong>：剪气口、音频花字、字幕对齐等。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · METRICS -->
+<section class="section" id="metrics">
+  <div class="section-head">
+    <div class="section-num">06 · 成功指标</div>
+    <h2>怎么知道做对了。</h2>
+    <p class="section-lede">V3 上线后验证 6 项指标。任何一项明显未达标 → 回到双门槛重新判断模块存废。</p>
+  </div>
+
+  <div class="cards-3">
+    <div class="card"><div class="k">爆点预警</div><div class="n">&gt; 60<span class="u">%</span></div><div class="t">预警点击率</div><div class="d">基准：V2 榜单日活 &lt; 30%</div></div>
+    <div class="card"><div class="k">竞品监控</div><div class="n">100<span class="u">%</span></div><div class="t">三组每日至少查看一次</div><div class="d">唯一共识 · 必须被使用</div></div>
+    <div class="card"><div class="k">评论钩子</div><div class="n">&gt; 2<span class="u"> / 脚本</span></div><div class="t">平均引用钩子数</div><div class="d">衡量评论挖掘是否被真正消费</div></div>
+    <div class="card"><div class="k">脚本 Skill</div><div class="n">&gt; 70<span class="u">%</span></div><div class="t">生成脚本直接采用率</div><div class="d">意西组须 600-700 字符达标</div></div>
+    <div class="card"><div class="k">剪气口</div><div class="n">~10<span class="u"> min</span></div><div class="t">单条视频节省人工</div><div class="d">陈力帆原始痛点量化</div></div>
+    <div class="card"><div class="k">首页降噪</div><div class="n">1-3<span class="u"> / 日</span></div><div class="t">首页信息条数</div><div class="d">基准：V2 · 100+</div></div>
+  </div>
+</section>
+
+<!-- 07 · CLOSING -->
+<section class="section closing" id="closing">
+  <div class="section-num">07 · 回到纲领</div>
+  <div class="closing-big">
+    每砍掉一个功能，<br>都是一次对 <span class="accent">信息密度</span> 的交卷。<br>
+    每新增一个模块，<br>都必须在 <span class="accent">相关度</span> 上交卷。<br><br>
+    V3 上线后的 TripFlow，<br>是一个更好的 <span class="accent">过滤器</span>，<br>而不是一个更大的 <span class="strike">仪表盘</span>。
+  </div>
+  <div class="closing-sign">— 纪鸣飞 · 2026.04.22</div>
+</section>
+
+</main>
+</div>
+
+<!-- Tweaks panel -->
+<div id="tweaks-panel">
+  <h4>Tweaks</h4>
+  <div class="tg">
+    <span>侧栏高亮</span>
+    <input type="checkbox" id="tw-active-nav" checked>
+  </div>
+  <div class="tg">
+    <span>预警脉冲动画</span>
+    <input type="checkbox" id="tw-pulse" checked>
+  </div>
+  <div class="tg">
+    <span>深色顶条</span>
+    <input type="checkbox" id="tw-dark-chrome">
+  </div>
+</div>
+
+<script>
+// Prototype tab switching
+document.querySelectorAll('.proto-wrap').forEach(wrap => {
+  const tabs = wrap.querySelectorAll('.proto-tab[data-view]');
+  const states = wrap.querySelectorAll('.proto-stage > [data-state]');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const view = tab.dataset.view;
+      states.forEach(s => s.classList.toggle('active', s.dataset.state === view));
+    });
+  });
+});
+
+// Waveform bars
+(function() {
+  const host = document.getElementById('waveform');
+  if (!host) return;
+  const total = 120;
+  // Gap positions (indices)
+  const gaps = new Set([8,9,18,19,28,29,41,42,53,54,55,67,68,78,79,90,91,99,100,107,108,115,116]);
+  for (let i = 0; i < total; i++) {
+    const bar = document.createElement('div');
+    const isGap = gaps.has(i);
+    const h = isGap ? 8 + Math.random()*8 : 24 + Math.random()*52;
+    bar.className = 'cw-bar ' + (isGap ? 'g' : 'v');
+    bar.style.height = h + 'px';
+    host.appendChild(bar);
+  }
+})();
+
+// Scrollspy for sidebar
+const sections = [...document.querySelectorAll('.section[id], .hero')];
+const navLinks = document.querySelectorAll('.sb-nav a');
+const byHash = {};
+navLinks.forEach(a => byHash[a.getAttribute('href')] = a);
+
+function onScroll() {
+  let current = null;
+  const y = window.scrollY + 120;
+  sections.forEach(sec => {
+    if (sec.offsetTop <= y) current = sec.id;
+  });
+  navLinks.forEach(a => a.classList.remove('active'));
+  if (current && byHash['#' + current]) byHash['#' + current].classList.add('active');
+}
+window.addEventListener('scroll', onScroll, {passive: true});
+onScroll();
+
+// Smooth scroll
+navLinks.forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href');
+  const tgt = document.querySelector(id);
+  if (tgt) { e.preventDefault(); tgt.scrollIntoView({behavior:'smooth', block:'start'}); }
+}));
+
+// Tweaks defaults
+const TWEAKS = /*EDITMODE-BEGIN*/{
+  "showActiveNav": true,
+  "pulse": true,
+  "darkChrome": false
+}/*EDITMODE-END*/;
+
+// Edit mode protocol
+window.addEventListener('message', (e) => {
+  const d = e.data || {};
+  if (d.type === '__activate_edit_mode') document.getElementById('tweaks-panel').classList.add('show');
+  if (d.type === '__deactivate_edit_mode') document.getElementById('tweaks-panel').classList.remove('show');
+});
+window.parent.postMessage({type: '__edit_mode_available'}, '*');
+
+function applyTweaks() {
+  document.body.classList.toggle('no-active-nav', !TWEAKS.showActiveNav);
+  document.body.classList.toggle('no-pulse', !TWEAKS.pulse);
+  document.body.classList.toggle('dark-chrome', TWEAKS.darkChrome);
+}
+applyTweaks();
+
+document.getElementById('tw-active-nav').addEventListener('change', e => { TWEAKS.showActiveNav = e.target.checked; applyTweaks(); window.parent.postMessage({type:'__edit_mode_set_keys', edits:{showActiveNav: e.target.checked}}, '*'); });
+document.getElementById('tw-pulse').addEventListener('change', e => { TWEAKS.pulse = e.target.checked; applyTweaks(); window.parent.postMessage({type:'__edit_mode_set_keys', edits:{pulse: e.target.checked}}, '*'); });
+document.getElementById('tw-dark-chrome').addEventListener('change', e => { TWEAKS.darkChrome = e.target.checked; applyTweaks(); window.parent.postMessage({type:'__edit_mode_set_keys', edits:{darkChrome: e.target.checked}}, '*'); });
+</script>
+<style>
+body.no-active-nav .sb-nav a.active { background: transparent; color: var(--ink-2); font-weight: 400; }
+body.no-pulse .ab-pulse { animation: none; }
+body.dark-chrome .tf-chrome { background: #0E1525; color: white; }
+body.dark-chrome .tf-tab { color: rgba(255,255,255,0.65); }
+body.dark-chrome .tf-tab.active { background: rgba(107,92,231,0.25); color: #C2B6F7; }
+body.dark-chrome .tf-chip { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.85); }
+</style>
+</body>
+</html>
